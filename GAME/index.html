@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUESS THE NUMBER - Advanced Guessing Game</title>
+    <meta name="description" content="A modern, dynamic number guessing game with difficulties, timers, and scoreboards.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <header>
+            <h1>GUESS THE <span>NUMBER</span></h1>
+            <button id="theme-toggle" aria-label="Toggle Theme">
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun hidden"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="setup-section" id="setup-section">
+                <h2>Select Difficulty</h2>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn" data-diff="easy">Easy<br><span>1-50</span></button>
+                    <button class="diff-btn active" data-diff="medium">Medium<br><span>1-100</span></button>
+                    <button class="diff-btn" data-diff="hard">Hard<br><span>1-500</span></button>
+                </div>
+                <div class="player-name-input">
+                    <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+                    <p id="name-error" class="error-text hidden"></p>
+                </div>
+                <button id="start-game-btn" class="primary-btn">Start Game</button>
+            </section>
+
+            <section class="game-section hidden" id="game-section">
+                <div class="game-header">
+                    <button id="pause-game-btn" class="secondary-btn header-btn">Pause</button>
+                    <button id="exit-game-btn" class="danger-btn header-btn">Exit Game</button>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Attempts</span>
+                        <span id="attempts-display" class="stat-value">0 / 10</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Time</span>
+                        <span id="time-display" class="stat-value">00:00</span>
+                    </div>
+                </div>
+
+                <div class="game-area">
+                    <p id="game-prompt">Guess a number between <span id="min-range">1</span> and <span id="max-range">100</span></p>
+                    <div class="input-group">
+                        <input type="number" id="guess-input" aria-label="Enter your guess" autocomplete="off">
+                        <button id="guess-btn" class="primary-btn">Guess</button>
+                    </div>
+                    <div id="feedback-display" class="feedback">Waiting for guess...</div>
+                    <div id="hint-display" class="hint hidden">Hint: The number is even</div>
+                </div>
+                <button id="restart-game-btn" class="secondary-btn hidden">Play Again</button>
+            </section>
+
+            <section class="scoreboard-section">
+                <div class="scoreboard-header">
+                    <h2>Leaderboard</h2>
+                    <button id="clear-scores-btn" class="danger-btn">Clear</button>
+                </div>
+                <div class="scoreboard-tabs">
+                    <button class="tab-btn active" data-tab="easy">Easy</button>
+                    <button class="tab-btn" data-tab="medium">Medium</button>
+                    <button class="tab-btn" data-tab="hard">Hard</button>
+                </div>
+                <div class="table-container">
+                    <table id="scoreboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Attempts</th>
+                                <th>Time</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoreboard-body">
+                            <!-- Scores populated via JS -->
+                        </tbody>
+                    </table>
+                    <p id="no-scores-msg" class="hidden">No scores yet for this difficulty.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Clear Leaderboard?</h3>
+            <p>Are you sure you want to delete all saved scores? This cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancel-clear-btn" class="secondary-btn">Cancel</button>
+                <button id="confirm-clear-btn" class="danger-btn">Clear Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
